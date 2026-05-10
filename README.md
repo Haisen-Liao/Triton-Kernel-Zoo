@@ -20,11 +20,23 @@ Compute-bound matrix multiplication optimized for maximum Tensor Core utilizatio
 * **Optimization Highlights:**
     * L2 Cache Swizzling (Grouped Program ID) for higher cache hit rates.
     * Software pipelining via Triton Autotuner.
-* **Performance:** Sustains extreme TFLOPS across various matrix sizes, avoiding register spilling.
+* **Performance:** Sustains extreme TFLOPS across various matrix sizes, avoiding register spilling and significantly outperforming standard implementations at certain scales.
+
+![Matmul Performance](benchmarks/matmul-performance.png)
 
 ### 3. Layer Normalization
 Memory-bound normalization operation optimized for peak memory bandwidth.
 * **Optimization Highlights:** Operator fusion (Mean, Variance, Scale, Shift fused into a single SRAM pass). Eliminates redundant HBM reads/writes.
+* **Performance:** Reaches peak memory bandwidth, significantly outperforming native unoptimized PyTorch.
+
+![LayerNorm Performance](benchmarks/layernorm-performance.png)
+
+### 4. Fused Softmax
+A memory-bound operation optimized using safe math and operator fusion.
+* **Optimization Highlights:** Online max-reduction and exponential sum fused into a single block pass to prevent memory bandwidth bottlenecks.
+* **Performance:** Consistently higher memory bandwidth utilization compared to native PyTorch.
+
+![Softmax Performance](benchmarks/softmax-performance.png)
 
 ## 🛠️ Usage & Benchmarks
 
